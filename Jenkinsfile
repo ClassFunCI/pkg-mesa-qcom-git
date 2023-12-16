@@ -17,6 +17,7 @@ pipeline {
         }
         stage('Build') {
             steps {
+		sh 'sudo pacman -Syy'
                 sh 'makepkg --config jenkins-utils/makepkg-aarch64.conf --syncdeps --force --noconfirm'
             }
         }
