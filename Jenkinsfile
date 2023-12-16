@@ -17,7 +17,7 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'makepkg --config jenkins-utils/makepkg-aarch64.conf --syncdeps --force'
+                sh 'makepkg --config jenkins-utils/makepkg-aarch64.conf --syncdeps --force --noconfirm'
             }
         }
         stage('Signature packages') {
