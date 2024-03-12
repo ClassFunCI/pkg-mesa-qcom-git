@@ -76,8 +76,8 @@ case $MESA_WHICH_LLVM in
         ;;
     4)
         # extra/llvm
-        makedepends+=(llvm=16.0.6 clang=16.0.6)
-        depends+=(llvm-libs=16.0.6)
+        makedepends+=(llvm=17.0.6 clang=17.0.6)
+        depends+=(llvm-libs=17.0.6)
         optdepends+=('clang: opencl' 'compiler-rt: opencl')
         ;;
     *)
