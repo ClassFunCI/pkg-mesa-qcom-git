@@ -13,7 +13,7 @@
 pkgname=mesa-qcom-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
 pkgver=24.0.0_devel.181992.9d162de9a05.d41d8cd
-pkgrel=1
+pkgrel=2
 arch=('aarch64')
 makedepends=('git' 'python-mako' 'xorgproto'
               'libxml2' 'libvdpau' 'libva' 'elfutils' 'libxrandr'
