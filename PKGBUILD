@@ -13,7 +13,7 @@
 pkgname=mesa-qcom-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
 pkgver=24.0.0_devel.181992.9d162de9a05.d41d8cd
-pkgrel=2
+pkgrel=3
 arch=('aarch64')
 makedepends=('git' 'python-mako' 'xorgproto'
               'libxml2' 'libvdpau' 'libva' 'elfutils' 'libxrandr'
@@ -29,7 +29,7 @@ provides=('mesa' 'vulkan-intel' 'vulkan-radeon' 'vulkan-mesa-layers' 'libva-mesa
 conflicts=('mesa' 'opencl-clover-mesa' 'opencl-rusticl-mesa' 'vulkan-intel' 'vulkan-radeon' 'vulkan-mesa-layers' 'libva-mesa-driver' 'mesa-vdpau' 'vulkan-swrast' 'mesa-libgl')
 url="https://www.mesa3d.org"
 license=('custom')
-source=('mesa::git+https://gitlab.freedesktop.org/mesa/mesa.git#branch=main'
+source=('mesa::git+https://gitea.classfun.cn:4443/mirrors/mesa.git#branch=main'
              'LICENSE'
 )
 md5sums=('SKIP'
