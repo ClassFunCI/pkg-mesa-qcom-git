@@ -1,25 +1,35 @@
 pkgbase = mesa-qcom-git
 	pkgdesc = an open-source implementation of the OpenGL specification, git version
-	pkgver = 24.0.0_devel.181992.9d162de9a05.d41d8cd
-	pkgrel = 3
+	pkgver = 24.3.0_devel.192421.3b6867f53a6.d41d8cd
+	pkgrel = 1
 	url = https://www.mesa3d.org
 	arch = aarch64
 	license = custom
 	makedepends = git
-	makedepends = python-mako
 	makedepends = xorgproto
 	makedepends = libxml2
 	makedepends = libvdpau
 	makedepends = libva
 	makedepends = elfutils
 	makedepends = libxrandr
-	makedepends = wayland-protocols
 	makedepends = meson
 	makedepends = ninja
 	makedepends = glslang
 	makedepends = directx-headers-git
-	makedepends = llvm=17.0.6
-	makedepends = clang=17.0.6
+	makedepends = python-mako
+	makedepends = python-ply
+	makedepends = cbindgen
+	makedepends = wayland-protocols
+	makedepends = cmake
+	makedepends = python-packaging
+	makedepends = python-yaml
+	makedepends = llvm=18.1.8
+	makedepends = clang=18.1.8
+	makedepends = libclc
+	makedepends = spirv-llvm-translator
+	makedepends = spirv-tools
+	makedepends = rust
+	makedepends = rust-bindgen
 	depends = libdrm
 	depends = libxxf86vm
 	depends = libxdamage
@@ -41,10 +51,14 @@ pkgbase = mesa-qcom-git
 	depends = libxcb
 	depends = glibc
 	depends = zlib
-	depends = llvm-libs=17.0.6
+	depends = python
+	depends = xcb-util-keysyms
+	depends = llvm-libs=18.1.8
+	depends = clang
+	depends = libclc
+	depends = spirv-llvm-translator
+	depends = spirv-tools
 	optdepends = opengl-man-pages: for the OpenGL API man pages
-	optdepends = clang: opencl
-	optdepends = compiler-rt: opencl
 	provides = mesa
 	provides = vulkan-intel
 	provides = vulkan-radeon
@@ -55,6 +69,7 @@ pkgbase = mesa-qcom-git
 	provides = vulkan-driver
 	provides = mesa-libgl
 	provides = opengl-driver
+	provides = opencl-rusticl-mesa
 	conflicts = mesa
 	conflicts = opencl-clover-mesa
 	conflicts = opencl-rusticl-mesa
@@ -65,6 +80,7 @@ pkgbase = mesa-qcom-git
 	conflicts = mesa-vdpau
 	conflicts = vulkan-swrast
 	conflicts = mesa-libgl
+	conflicts = opencl-rusticl-mesa
 	source = mesa::git+https://gitea.classfun.cn:4443/mirrors/mesa.git#branch=main
 	source = LICENSE
 	md5sums = SKIP
