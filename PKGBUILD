@@ -155,7 +155,6 @@ build () {
         -D android-libbacktrace=disabled \
         -D b_ndebug=true \
         -D b_lto=false \
-        -D dri3=enabled \
         -D egl=enabled \
         -D gallium-drivers=virgl,svga,swrast,zink,d3d12,freedreno \
         -D gallium-extra-hud=true \
