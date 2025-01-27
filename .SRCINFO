@@ -1,6 +1,6 @@
 pkgbase = mesa-qcom-git
 	pkgdesc = an open-source implementation of the OpenGL specification, git version
-	pkgver = 24.3.0_devel.192421.3b6867f53a6.d41d8cd
+	pkgver = 25.0.0_devel.200736.dea4b46f213.d41d8cd
 	pkgrel = 1
 	url = https://www.mesa3d.org
 	arch = aarch64
@@ -23,8 +23,8 @@ pkgbase = mesa-qcom-git
 	makedepends = cmake
 	makedepends = python-packaging
 	makedepends = python-yaml
-	makedepends = llvm=18.1.8
-	makedepends = clang=18.1.8
+	makedepends = llvm=19.1.7
+	makedepends = clang=19.1.7
 	makedepends = libclc
 	makedepends = spirv-llvm-translator
 	makedepends = spirv-tools
@@ -53,7 +53,7 @@ pkgbase = mesa-qcom-git
 	depends = zlib
 	depends = python
 	depends = xcb-util-keysyms
-	depends = llvm-libs=18.1.8
+	depends = llvm-libs=19.1.7
 	depends = clang
 	depends = libclc
 	depends = spirv-llvm-translator

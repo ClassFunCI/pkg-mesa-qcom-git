@@ -12,7 +12,7 @@
 
 pkgname=mesa-qcom-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
-pkgver=24.3.0_devel.192421.3b6867f53a6.d41d8cd
+pkgver=25.0.0_devel.200736.dea4b46f213.d41d8cd
 pkgrel=1
 arch=('aarch64')
 makedepends=(
@@ -93,8 +93,8 @@ case $MESA_WHICH_LLVM in
     4)
         # extra/llvm
         makedepends+=(
-            'llvm=18.1.8'
-            'clang=18.1.8'
+            'llvm=19.1.7'
+            'clang=19.1.7'
             'libclc'
             'spirv-llvm-translator'
             'spirv-tools'
@@ -102,7 +102,7 @@ case $MESA_WHICH_LLVM in
             'rust-bindgen'
         )
         depends+=(
-            'llvm-libs=18.1.8'
+            'llvm-libs=19.1.7'
             'clang'
             'libclc'
             'spirv-llvm-translator'
