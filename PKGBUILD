@@ -12,14 +12,13 @@
 
 pkgname=mesa-qcom-git
 pkgdesc="an open-source implementation of the OpenGL specification, git version"
-pkgver=25.3.0_devel.209607.e4584c94703.d41d8cd
-pkgrel=2
+pkgver=26.0.0_devel.214014.fd55e874ed0.d41d8cd
+pkgrel=1
 arch=('aarch64')
 makedepends=(
     'git'
     'xorgproto'
     'libxml2'
-    'libvdpau'
     'libva'
     'elfutils'
     'libxrandr'
@@ -70,9 +69,9 @@ provides=(
     'vulkan-swrast'
     'vulkan-virtio'
     'libva-mesa-driver'
-    'mesa-vdpau'
     'mesa-libgl'
     'mesa'
+    'vulkan-mesa-device-select'
 )
 conflicts=(
     'vulkan-mesa-layers'
@@ -83,9 +82,9 @@ conflicts=(
     'vulkan-swrast'
     'vulkan-virtio'
     'libva-mesa-driver'
-    'mesa-vdpau'
     'mesa-libgl'
     'mesa'
+    'vulkan-mesa-device-select'
 )
 url="https://www.mesa3d.org"
 license=('custom')
@@ -93,18 +92,19 @@ source=(
     'mesa::git+https://gitea.classfun.cn:4443/mirrors/mesa.git#branch=main'
     'LICENSE'
 )
-md5sums=('SKIP'
-         '5c65a0fe315dd347e09b1f2826a1df5a'
-         '3f210fd91912a2d7d2f0af5038704d17'
-         'ca65153603a1a7240bbd9d2ce19f2d67'
-         '0ddb8bccd3198892d0dd0ec7151f7cd3'
-         '16236f1edd28a8895ad8c3de8de226d8')
-sha512sums=('SKIP'
-            '25da77914dded10c1f432ebcbf29941124138824ceecaf1367b3deedafaecabc082d463abcfa3d15abff59f177491472b505bcb5ba0c4a51bb6b93b4721a23c2'
-            'ae9366856853f7d96caf7a7581843d36bfc7843f8683897b19ffc666c03b0b1eff502ddb18ca4c1c1a239a368f03f6cc258b0e2795f64b61c6a31404462eec5f'
-            'bc1824e1e4452a40732fc69874d7e1a66f7803717a314790dcf48867eba34bc9441331ef031e386912e52c385645c25b6ed39d4f149973b5b97371b1b96b1920'
-            'c1e76c3c017e8554eebe309f8167fd56fce931981c06798aa85a0cc6d64a9cba6ab103f5a1324e69c6f9ca5dc47a8e31ff2e847850542748697afcd265b5939c'
-            '96cc347cfdb0f9ca0b6c7289279a1cad8fc401625783742292564f7ceca8237ced8d9a3f62069696f6132ed06092dff2baaf4be09ef53b21260d93785b0e27c3')
+sha256sums=('SKIP'
+            '7fdc119cf53c8ca65396ea73f6d10af641ba41ea1dd2bd44a824726e01c8b3f2'
+            '39278fbbf5fb4f646ce651690877f89d1c5811a3d4acb27700c1cb3cdb78fd3b'
+            '3354b9ac3fae1ff6755cb6db53683adb661634f67557942dea4facebec0fee4b'
+            '5267fca4496028628a95160fc423a33e8b2e6af8a5302579e322e4b520293cae'
+            '23e78b90f2fcf45d3e842032ce32e3f2d1545ba6636271dcbf24fa306d87be7a')
+b2sums=('SKIP'
+        'cc60238726b35133b5b729fb4ed1e76e04136588533615d84b4a54656d5b41727d5e7ff06ef4de3eb102eed6669d6c5c5cb8ac9fbdf6fc25aa477877c5c3ba87'
+        'fff0dec06b21e391783cc136790238acb783780eaedcf14875a350e7ceb46fdc100c8b9e3f09fb7f4c2196c25d4c6b61e574c0dad762d94533b628faab68cf5c'
+        '4cede03c08758ccd6bf53a0d0057d7542dfdd0c93d342e89f3b90460be85518a9fd24958d8b1da2b5a09b5ddbee8a4263982194158e171c2bba3e394d88d6dac'
+        '77c4b166f1200e1ee2ab94a5014acd334c1fe4b7d72851d73768d491c56c6779a0882a304c1f30c88732a6168351f0f786b10516ae537cff993892a749175848'
+        '2cff6626624d03f70f1662af45a8644c28a9f92e2dfe38999bef3ba4a4c1ce825ae598277e9cb7abd5585eebfb17b239effc8d0bbf1c6ac196499f0d288e5e01')
+
 
 options=(!lto !debug)
 # lto and debug are disabled manually through meson -D flags, but it feels cleaner to also list them here.
@@ -201,7 +201,7 @@ case $MESA_WHICH_LLVM in
             'rust-bindgen'
         )
         depends+=(
-            'libLLVM.so=20.1-64'
+            'libLLVM.so=21.1-64'
             'clang'
             'libclc'
             'spirv-llvm-translator'
@@ -259,13 +259,11 @@ build () {
         -D gallium-extra-hud=true
         -D gallium-rusticl=${_rusticl}
         -D gallium-va=enabled
-        -D gallium-vdpau=enabled
         -D gbm=enabled
         -D gles1=disabled
         -D gles2=enabled
         -D glvnd=enabled
         -D glx=dri
-        -D intel-clc=enabled
         -D libunwind=enabled
         -D llvm=enabled
         -D lmsensors=enabled
@@ -274,7 +272,7 @@ build () {
         -D valgrind=disabled
         -D video-codecs=all
         -D vulkan-drivers=amd,intel,intel_hasvk,swrast,virtio,nouveau,freedreno
-        -D vulkan-layers=device-select,intel-nullhw,overlay
+        -D vulkan-layers=device-select,intel-nullhw,overlay,anti-lag
         -D tools=[]
         -D zstd=enabled
         -D buildtype=plain
